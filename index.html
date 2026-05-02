@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenang Kudus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+html { scroll-behavior:smooth; }
+body { font-family:Poppins; background:#fdf6e3; }
+
+h1,h2 { font-family:"Playfair Display"; }
+
+.navbar { background:#3e2723; }
+.nav-link { color:white!important; }
+.nav-link.active { color:gold!important; }
+
+.hero{
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1604908176997-43188a1c6c42');
+  background-size:cover;
+  background-position:center;
+  color:white;
+  text-align:center;
+  padding:160px 20px;
+}
+
+.section{
+  padding:80px 20px;
+  max-width:850px;
+  margin:auto;
+  text-align:justify;
+}
+
+.card-game{
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:.3s;
+}
+.card-game:hover{ transform:scale(1.05); }
+
+.hidden{ display:none; }
+
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#3e2723;
+  color:white;
+  border:none;
+  padding:15px;
+  border-radius:50%;
+}
+
+.score-box{
+  font-weight:bold;
+  margin-top:10px;
+  color:#3e2723;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-dark fixed-top">
+<div class="container">
+  <a class="navbar-brand">Jenang Kudus</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<h1 data-aos="fade-down">Jenang Kudus 🍬</h1>
+<p data-aos="fade-up">Tradisi Manis Penuh Makna</p>
+</div>
+
+<!-- MAKNA (TIDAK DIUBAH SAMA SEKALI) -->
+<div id="makna" class="section" data-aos="fade-up">
+<h2>Makna Jenang Kudus</h2>
+
+<p>Jenang Kudus melambangkan kehidupan yang manis, penuh harapan, dan keberkahan. Dari rasa dan prosesnya, kita belajar kesabaran dan keteguhan hati dalam menghadapi hidup.</p>
+
+<p>Teksturnya yang lembut mencerminkan sikap rendah hati, empati, dan keharmonisan dalam bersosial. Kita diajarkan untuk tidak hanya kuat, tetapi juga lembut dalam bersikap.</p>
+
+<p>Proses pembuatannya yang lama mengajarkan bahwa kesuksesan tidak instan, tetapi membutuhkan kerja keras, ketelitian, dan konsistensi.</p>
+
+<p>Jenang juga hadir dalam acara adat sebagai simbol doa, harapan, dan kebahagiaan, serta menjadi bagian penting dari identitas budaya Kudus.</p>
+
+<p>Karena itu, generasi muda perlu menjaga dan melestarikannya agar tradisi ini tetap hidup di tengah perkembangan zaman.</p>
+</div>
+
+<!-- HANDMADE (TIDAK DIUBAH SAMA SEKALI) -->
+<div id="handmade" class="section bg-light" data-aos="fade-up">
+<h2 class="text-center">Makna Handmade 🧵</h2>
+
+<p>Jenang handmade dibuat dengan ketelatenan dan kesabaran, menghasilkan rasa khas yang tidak bisa digantikan oleh produksi massal.</p>
+
+<p>Prosesnya mencerminkan keaslian, kejujuran, serta dedikasi dalam berkarya tanpa jalan pintas.</p>
+
+<p>Setiap karya memiliki sentuhan pribadi pembuatnya, penuh usaha dan ketulusan yang memberi nilai lebih.</p>
+
+<p>Handmade juga mengajarkan bahwa hasil terbaik lahir dari proses yang dilakukan dengan hati dan ketulusan.</p>
+</div>
+
+<!-- GAME + SCORE -->
+<div id="game" class="section text-center" data-aos="fade-up">
+<h2>Game 🎮</h2>
+<p id="score">Score: 0</p>
+
+<div class="row g-3">
+<div class="col-md-4"><div class="card-game" onclick="show('quiz')">Quiz</div></div>
+<div class="col-md-4"><div class="card-game" onclick="show('tebak')">Tebak</div></div>
+<div class="col-md-4"><div class="card-game" onclick="show('puzzle')">Puzzle</div></div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section text-center hidden">
+<h3>Quiz</h3>
+<p>Apa bahan utama jenang?</p>
+<button onclick="jawab(true)">Tepung beras</button>
+<button onclick="jawab(false)">Daging</button>
+<p id="qres"></p>
+</div>
+
+<!-- TEBAK -->
+<div id="tebak" class="section text-center hidden">
+<h3>Tebak Kata</h3>
+<input id="tinput">
+<button onclick="tebak()">Cek</button>
+<p id="tres"></p>
+</div>
+
+<!-- PUZZLE -->
+<div id="puzzle" class="section text-center hidden">
+<h3>Puzzle</h3>
+<p>J E N A N G</p>
+<input id="pinput">
+<button onclick="puzzle()">Cek</button>
+<p id="pres"></p>
+</div>
+
+<footer class="text-center p-3 bg-dark text-white">
+© 2026 Jenang Kudus
+</footer>
+
+<button class="music-btn" onclick="musicToggle()">▶</button>
+
+<audio id="music" loop>
+<source src="musik.mp3">
+</audio>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init();
+
+let score=0;
+
+function updateScore(){
+document.getElementById("score").innerText="Score: "+score;
+}
+
+function show(id){
+["quiz","tebak","puzzle"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function confetti(){
+for(let i=0;i<20;i++){
+let c=document.createElement("div");
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="0";
+c.style.width="6px";
+c.style.height="6px";
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+document.body.appendChild(c);
+setTimeout(()=>{c.style.top="100vh";c.style.opacity="0";},10);
+setTimeout(()=>c.remove(),1500);
+}
+}
+
+function jawab(b){
+if(b){ qres.innerText="Benar 🎉"; score+=10; confetti(); }
+else qres.innerText="Salah";
+updateScore();
+}
+
+function tebak(){
+if(tinput.value.toLowerCase()=="jenang"){
+tres.innerText="Benar 🎉";
+score+=10;
+confetti();
+}else tres.innerText="Salah";
+updateScore();
+}
+
+function puzzle(){
+if(pinput.value.toLowerCase()=="jenang"){
+pres.innerText="Keren 🎉";
+score+=10;
+confetti();
+}else pres.innerText="Salah";
+updateScore();
+}
+
+let music=document.getElementById("music");
+function musicToggle(){
+if(music.paused){music.play();}
+else{music.pause();}
+}
+</script>
+
+</body>
+</html>
